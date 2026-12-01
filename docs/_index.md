@@ -23,20 +23,13 @@ Nomad provider exposes resources to interact with a Nomad cluster.
 Use the navigation to the left to read about the available resources.
 ## Example Usage
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
+```bash
+pulumi config set nomad:address http://nomad.mycompany.com:4646
+pulumi config set nomad:region us-east-2
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as nomad from "@pulumi/nomad";
@@ -54,18 +47,6 @@ const monitoring = new nomad.Job("monitoring", {jobspec: std.file({
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
-```
-
 ```python
 import pulumi
 import pulumi_nomad as nomad
@@ -81,18 +62,6 @@ monitoring = nomad.Job("monitoring", jobspec=std.file(input=f"{not_implemented('
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -123,18 +92,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
-```
-
 ```go
 package main
 
@@ -173,35 +130,11 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
-```
-
-```yaml
 Example currently unavailable in this language
 ```
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    nomad:address:
-        value: http://nomad.mycompany.com:4646
-    nomad:region:
-        value: us-east-2
-
-```
-
 ```java
 package generated_program;
 
@@ -324,9 +257,7 @@ The `authJwt` configuration block accepts the following arguments:
 * `loginToken` - (Required) The value of the jwt token.
 
 An example using the `authJwt` configuration block :
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-
+```bash
+pulumi config set --path 'nomad:authJwt.authMethod' ci
+pulumi config set --secret --path 'nomad:authJwt.loginToken' <jwt_token>
 ```

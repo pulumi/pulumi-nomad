@@ -40,6 +40,7 @@ namespace Pulumi.Nomad
         /// `(list of strings)` - Allocation IDs associated with the job when `ReadAllocationIds = true`.
         /// </summary>
         [Output("allocationIds")]
+        [Obsolete(@"Retrieving allocation IDs from the job resource is deprecated and will be removed in a future release. Use the nomad.getAllocations data source instead.")]
         public Output<ImmutableArray<string>> AllocationIds { get; private set; } = null!;
 
         /// <summary>
@@ -171,6 +172,7 @@ namespace Pulumi.Nomad
         public Output<bool?> PurgeOnDestroy { get; private set; } = null!;
 
         [Output("readAllocationIds")]
+        [Obsolete(@"Retrieving allocation IDs from the job resource is deprecated and will be removed in a future release. Use the nomad.getAllocations data source instead.")]
         public Output<bool?> ReadAllocationIds { get; private set; } = null!;
 
         /// <summary>
@@ -349,6 +351,7 @@ namespace Pulumi.Nomad
         public Input<bool>? PurgeOnDestroy { get; set; }
 
         [Input("readAllocationIds")]
+        [Obsolete(@"Retrieving allocation IDs from the job resource is deprecated and will be removed in a future release. Use the nomad.getAllocations data source instead.")]
         public Input<bool>? ReadAllocationIds { get; set; }
 
         /// <summary>
@@ -532,6 +535,7 @@ namespace Pulumi.Nomad
         public Input<bool>? PurgeOnDestroy { get; set; }
 
         [Input("readAllocationIds")]
+        [Obsolete(@"Retrieving allocation IDs from the job resource is deprecated and will be removed in a future release. Use the nomad.getAllocations data source instead.")]
         public Input<bool>? ReadAllocationIds { get; set; }
 
         /// <summary>

@@ -106,12 +106,14 @@ namespace Pulumi.Nomad
         /// - `multi-node-multi-writer`
         /// </summary>
         [Output("accessMode")]
+        [Obsolete(@"use capability instead")]
         public Output<string?> AccessMode { get; private set; } = null!;
 
         /// <summary>
         /// `(string: &lt;otional&gt;)` - **Deprecated**. Use `Capability` block instead. The storage API that will be used by the volume.
         /// </summary>
         [Output("attachmentMode")]
+        [Obsolete(@"use capability instead")]
         public Output<string?> AttachmentMode { get; private set; } = null!;
 
         /// <summary>
@@ -278,12 +280,14 @@ namespace Pulumi.Nomad
         /// - `multi-node-multi-writer`
         /// </summary>
         [Input("accessMode")]
+        [Obsolete(@"use capability instead")]
         public Input<string>? AccessMode { get; set; }
 
         /// <summary>
         /// `(string: &lt;otional&gt;)` - **Deprecated**. Use `Capability` block instead. The storage API that will be used by the volume.
         /// </summary>
         [Input("attachmentMode")]
+        [Obsolete(@"use capability instead")]
         public Input<string>? AttachmentMode { get; set; }
 
         [Input("capabilities")]
@@ -409,12 +413,14 @@ namespace Pulumi.Nomad
         /// - `multi-node-multi-writer`
         /// </summary>
         [Input("accessMode")]
+        [Obsolete(@"use capability instead")]
         public Input<string>? AccessMode { get; set; }
 
         /// <summary>
         /// `(string: &lt;otional&gt;)` - **Deprecated**. Use `Capability` block instead. The storage API that will be used by the volume.
         /// </summary>
         [Input("attachmentMode")]
+        [Obsolete(@"use capability instead")]
         public Input<string>? AttachmentMode { get; set; }
 
         [Input("capabilities")]

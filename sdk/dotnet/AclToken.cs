@@ -184,6 +184,7 @@ namespace Pulumi.Nomad
         /// future release.
         /// </summary>
         [Output("secretId")]
+        [Obsolete(@"Use the nomad.AclToken ephemeral resource when the token secret is needed during a run without storing it in Terraform state. This attribute will be removed in a future release.")]
         public Output<string> SecretId { get; private set; } = null!;
 
         /// <summary>
