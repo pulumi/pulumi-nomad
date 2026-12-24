@@ -113,9 +113,9 @@ def get_job_parser(canonicalize: Optional[_builtins.bool] = None,
         id=pulumi.get(__ret__, 'id'),
         json=pulumi.get(__ret__, 'json'),
         variables=pulumi.get(__ret__, 'variables'))
-def get_job_parser_output(canonicalize: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_job_parser_output(canonicalize: pulumi.Input[Optional[_builtins.bool]] = None,
                           hcl: pulumi.Input[Optional[_builtins.str]] = None,
-                          variables: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          variables: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobParserResult]:
     """
     Parse a HCL jobspec and produce the equivalent JSON encoded job.
